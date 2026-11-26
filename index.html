@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jumier Rey U. Cabañero - Resume</title>
     
     <style>
@@ -139,13 +141,31 @@
             font-style: italic;
         }
 
-        .cert-list, .award-list {
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+            padding-left: 0;
+            list-style: none;
+        }
+        .skill-tag {
+            background-color: #e8eef3;
+            color: #2c3e50;
+            padding: 5px 12px;
+            border-radius: 16px;
+            font-size: 0.9em;
+            font-weight: 500;
+            border: 1px solid #cfd8dc;
+        }
+
+        .project-list, .cert-list, .award-list {
             display: flex;
             flex-direction: column;
             gap: 15px;
             margin-top: 15px;
         }
-        .cert-item, .award-item {
+        .project-item, .cert-item, .award-item {
             display: flex;
             align-items: flex-start;
             gap: 20px;
@@ -153,6 +173,24 @@
             border: 1px solid #ddd;
             border-radius: 8px;
             transition: border-color 0.3s;
+        }
+        .project-item {
+            flex-direction: column;
+            gap: 6px;
+        }
+        .project-media {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .project-media video, .project-media img {
+            width: 180px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            background-color: #000;
         }
         .image-gallery {
             display: flex;
@@ -168,7 +206,7 @@
             border: 1px solid #ddd;
             background-color: #f0f0f0;
         }
-        .cert-info h4, .award-info h4 {
+        .project-item h4, .cert-info h4, .award-info h4 {
             margin: 0 0 5px 0;
             color: #333;
             font-size: 1.05em;
@@ -183,8 +221,8 @@
             font-size: 0.85em;
             color: #888;
         }
-        .award-info ul {
-            margin: 8px 0 0 0;
+        .project-item ul, .award-info ul {
+            margin: 6px 0 0 0;
             padding-left: 20px;
             font-size: 0.95em;
         }
@@ -230,11 +268,15 @@
         body.dark-mode .timeline-role::before {
             background-color: #64b5f6;
         }
-        
-        body.dark-mode .cert-item, body.dark-mode .award-item {
+        body.dark-mode .skill-tag {
+            background-color: rgba(100, 181, 246, 0.15);
+            color: #90caf9;
+            border-color: rgba(100, 181, 246, 0.35);
+        }
+        body.dark-mode .project-item, body.dark-mode .cert-item, body.dark-mode .award-item {
             border-color: #444;
         }
-        body.dark-mode .cert-info h4, body.dark-mode .award-info h4 {
+        body.dark-mode .project-item h4, body.dark-mode .cert-info h4, body.dark-mode .award-info h4 {
             color: #e0e0e0;
         }
         body.dark-mode .cert-issuer, body.dark-mode .award-meta {
@@ -243,12 +285,23 @@
         body.dark-mode .cert-date {
             color: #888;
         }
-        body.dark-mode .cert-img, body.dark-mode .award-img {
+        body.dark-mode .cert-img, body.dark-mode .award-img,
+        body.dark-mode .project-media video, body.dark-mode .project-media img {
             border-color: #444;
             background-color: #2a2a2a;
         }
-        body.dark-mode .award-info ul {
+        body.dark-mode .project-item ul, body.dark-mode .award-info ul {
             color: #ddd;
+        }
+
+        @media (max-width: 600px) {
+            header, .cert-item, .award-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .profile-pic {
+                margin-bottom: 15px;
+            }
         }
     </style>
 </head>
@@ -277,13 +330,14 @@
             
             <div class="header-info">
                 <h1>Jumier Rey U. Cabañero</h1>
-                <p><strong>Address:</strong> Philippines</p>
-                <p><strong>Email:</strong> <a href="mailto:jumierreycabanero@gmail.com">jumierreycabanero@gmail.com</a></p>
+                <p><strong>Address:</strong> Brgy. Pala-o, Iligan City, Philippines</p>
+                <p><strong>Email:</strong> <a href="mailto:jumerrey.cabanero@g.msuiit.edu.ph">jumerrey.cabanero@g.msuiit.edu.ph</a> &middot; <a href="mailto:jumierreycabanero@gmail.com">jumierreycabanero@gmail.com</a></p>
+                <p><strong>Phone:</strong> +63 905 098 8697</p>
             </div>
         </header>
 
         <h2>Objective</h2>
-        <p>To obtain an internship or entry-level position in Computer Engineering where I can apply my technical background and leadership skills to contribute to the organization's success.</p>
+        <p>To obtain an internship or entry-level position in Computer Engineering where I can apply my background in embedded systems, software design, and leadership to contribute to the organization's success.</p>
         
         <h2>Education</h2>
         <ul>
@@ -292,60 +346,153 @@
             <li>2023 - Present</li>
         </ul>
 
-        <h2>Skills</h2>
-        <ul>
-            <li>Programming Languages: C++, HTML, CSS, Java, etc.</li>
-            <li>Multimedia Management & Graphic Design</li>
-            <li>Leadership and Team Collaboration</li>
+        <h2>Area of Expertise &amp; Skills</h2>
+        <ul class="skills-grid">
+            <li class="skill-tag">Embedded Systems</li>
+            <li class="skill-tag">Software Design</li>
+            <li class="skill-tag">Programming (C++, Java, Kotlin, Arduino, HTML, CSS)</li>
+            <li class="skill-tag">Multimedia Management</li>
+            <li class="skill-tag">Video-Editing &amp; Videography</li>
+            <li class="skill-tag">UI/UX &amp; Graphic Design</li>
+            <li class="skill-tag">Leadership &amp; Team Collaboration</li>
         </ul>
 
-        <h2>Work Experience</h2>
+        <h2>Projects</h2>
+        <div class="project-list">
+            <div class="project-item">
+                <h4>SmartTrack: IoT-Based Vehicle Security and Monitoring Device</h4>
+                <ul>
+                    <li>Built an Arduino and Kotlin IoT device with GPS (NEO-6M), GSM (SIM800L), and vibration/tamper detection for real-time vehicle tracking and unauthorized access alerts.</li>
+                    <li>Developed SMS location commands returning live latitude/longitude coordinates and verified system reliability via ANOVA testing and research defense presentation.</li>
+                </ul>
+                <div class="project-media">
+                    <video src="smarttrack_demo.mp4" controls muted playsinline></video>
+                    <img src="smarttrack_enclosure.jpg" alt="SmartTrack Hardware Prototype Enclosure">
+                    <img src="smarttrack_sms_app.jpg" alt="SmartTrack Android App Unauthorized Access Warning and SMS GPS Coordinates">
+                    <img src="smarttrack_field_test.jpg" alt="SmartTrack Outdoor GPS and GSM Field Testing">
+                    <img src="smarttrack_testing_setup.jpg" alt="SmartTrack Prototype Calibration and Testing">
+                    <img src="smarttrack_presentation_1.jpg" alt="SmartTrack Research Defense with Panelists">
+                    <img src="smarttrack_presentation_2.jpg" alt="SmartTrack Research Team Poster Presentation">
+                </div>
+            </div>
+
+            <div class="project-item">
+                <h4>4-Bit Binary Counter with Pushbuttons, LEDs, and 7-Segment Display</h4>
+                <ul>
+                    <li>Originally designed and coded in Verilog using Intel Quartus during FPGA laboratory coursework, then ported and implemented on an Arduino microcontroller.</li>
+                    <li>Displays real-time hexadecimal counts (0&ndash;F) across both binary indicator LEDs and a 7-segment display with pushbutton increment/reset controls.</li>
+                </ul>
+                <div class="project-media">
+                    <video src="binary_counter_7seg.mp4" controls muted playsinline></video>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <h4>NFC/RFID Reader &amp; Stepper Motor Automated Gate Prototype</h4>
+                <ul>
+                    <li>Built an access-control prototype integrating an Arduino Uno, MFRC522 RFID/NFC reader, stepper motor gate mechanism, buzzer, and status LEDs.</li>
+                    <li>Paired with a custom Python Tkinter desktop GUI via serial communication to verify UID credentials and log real-time authentication status.</li>
+                </ul>
+                <div class="project-media">
+                    <video src="nfc_reader_gate_prototype.mp4" controls muted playsinline></video>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <h4>Arduino Mini Piano with Piezo Buzzer &amp; Pushbuttons</h4>
+                <ul>
+                    <li>Built a breadboard musical keyboard using tactile pushbuttons and a piezo buzzer programmed with Arduino tone frequencies.</li>
+                    <li>Tested and performed recognizable melodies including <em>&ldquo;Smoke on the Water&rdquo;</em> and <em>&ldquo;Baby Shark.&rdquo;</em></li>
+                </ul>
+                <div class="project-media">
+                    <video src="piano_arduino_buzzer.mp4" controls muted playsinline></video>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <h4>Diode Transistor Logic (DTL) NAND and NOR Gate</h4>
+                <ul>
+                    <li>Designed discrete NAND and NOR logic gates combining diodes and BJTs.</li>
+                    <li>Fabricated custom PCBs from scratch using presensitized boards and chemical etching.</li>
+                </ul>
+                <div class="project-media">
+                    <video src="dtl_nand_nor_gate.mp4" controls muted playsinline></video>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <h4>5V/500 mA Charger</h4>
+                <ul>
+                    <li>Designed a regulated 5V, 500mA DC power supply using Zener diode regulation.</li>
+                    <li>Stepped down AC voltage via transformer with filtering stages for stable DC output.</li>
+                </ul>
+                <div class="project-media">
+                    <video src="charger_5v_1.mp4" controls muted playsinline></video>
+                    <img src="charger_5v_2.jpg" alt="5V 500mA Charger Breadboard Circuit Charging Test">
+                    <video src="charger_5v_3.mp4" controls muted playsinline></video>
+                </div>
+            </div>
+        </div>
+
+        <h2>Leadership &amp; Work Experience</h2>
+
+        <h3>my.Quantum</h3>
+        <p class="job-location">Quantum Technology Organization</p>
+
+        <div class="timeline">
+            <div class="timeline-role">
+                <p class="role-title">Senior Associate</p>
+                <p class="role-date">2026 - Present</p>
+            </div>
+        </div>
+
+        <h3>NASA Space Apps Challenge Iligan &mdash; <a href="https://www.spaceappschallenge.org/2026/local-events/iligan-city/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Click here</a></h3>
+        <p class="job-location">The New Foodega Park, Iligan City, Philippines &middot; Virtual &amp; In-Person</p>
+
+        <div class="timeline">
+            <div class="timeline-role">
+                <p class="role-title">Lead Multimedia Designer &amp; UI/UX Speaker</p>
+                <p class="role-date">Aug 2026 - Nov 15, 2026</p>
+            </div>
+        </div>
+
+        <ul>
+            <li>Managed all publication materials and digital assets for the event, including designing promotional graphics, editing ambassador videos, handling live video editing during the Pre-event Workshop Series, and creating presentation slides for both the Pre-event Workshop Series and Event Proper as well as the official event primer.</li>
+            <li>Served as an official speaker for Day 2 of the Virtual Pre-Event Workshop Series (<em>&ldquo;UX/UI &amp; Design Thinking&rdquo;</em>) on September 13, 2026.</li>
+            <li>Assisted the core technical organizer during the Event Proper (Nov 14&ndash;15, 2026) to ensure the smooth navigation and deployment of digital assets throughout the program flow.</li>
+        </ul>
 
         <h3>Quantum Computing Society of the Philippines</h3>
         <p class="job-location">Solid Operations Team</p>
 
         <div class="timeline">
             <div class="timeline-role">
-                <p class="role-title">Operations Team Member</p>
+                <p class="role-title">Operations Team Member &amp; Host for Webinars</p>
                 <p class="role-date">2025 - Present</p>
             </div>
         </div>
 
         <ul>
-            <li>Managed the regular publication and distribution of digital content and organizational materials across the official QCSP page and Substack newsletter.</li>
+            <li>Hosted webinars and managed the regular publication and distribution of digital content and organizational materials across the official QCSP page and Substack newsletter.</li>
         </ul>
 
-        <h3>Iligan Campus DEVCON 2025</h3>
-        <p class="job-location">Campus Code Collab 2025: Empowering Student Innovators</p>
-
-        <div class="timeline">
-            <div class="timeline-role">
-                <p class="role-title">Creatives Lead</p>
-                <p class="role-date">2025</p>
-            </div>
-        </div>
-
-        <ul>
-            <li>Directed the creative vision and produced visual assets, publication materials, and multimedia content for the event.</li>
-        </ul>
-        
-        <h3>College of Engineering Executive/Student Council</h3>
+        <h3>College of Engineering - Student Council</h3>
         <p class="job-location">Mindanao State University - Iligan Institute of Technology, Philippines &middot; Hybrid</p>
 
         <div class="timeline">
             <div class="timeline-role">
                 <p class="role-title">Chairperson of Multimedia Management Committee</p>
-                <p class="role-date">Jan 2026 - Present &middot; 4 mos</p>
+                <p class="role-date">Jan 2026 - Aug 2026</p>
             </div>
             
             <div class="timeline-role">
                 <p class="role-title">Undersecretary of Multimedia Management Committee</p>
-                <p class="role-date">Aug 2025 - Jan 2026 &middot; 6 mos</p>
+                <p class="role-date">Aug 2025 - Jan 2026</p>
             </div>
             
             <div class="timeline-role">
                 <p class="role-title">Associate of Publication and Documentations Committee</p>
-                <p class="role-date">Jun 2024 - Aug 2025 &middot; 1 yr 3 mos</p>
+                <p class="role-date">Jun 2024 - Aug 2025</p>
             </div>
         </div>
 
@@ -355,8 +502,30 @@
             <li>Managed publication materials and supervised multimedia works for the student council.</li>
         </ul>
 
+        <h3>Campus DEVCON 2025 Iligan</h3>
+        <p class="job-location">Campus Code Collab 2025: Empowering Student Innovators</p>
+
+        <div class="timeline">
+            <div class="timeline-role">
+                <p class="role-title">Creatives Lead and Lead Learner for DEVCON Iligan</p>
+                <p class="role-date">Aug 2025 - Nov 2025</p>
+            </div>
+        </div>
+
+        <ul>
+            <li>Directed the creative vision, served as Lead Learner, and produced visual assets, publication materials, and multimedia content for the event.</li>
+        </ul>
+
         <h2>Certificates</h2>
         <div class="cert-list">
+            <div class="cert-item">
+                <img src="SpaceApps_Iligan_Cert.jpg" alt="NASA Space Apps Challenge Iligan Certificate of Appreciation" class="cert-img">
+                <div class="cert-info">
+                    <h4>Speaker &ndash; NASA Space Apps Challenge Iligan City Pre-Event Workshop Day 2: &ldquo;UX/UI &amp; Design Thinking&rdquo;</h4>
+                    <p class="cert-issuer">NASA Space Apps Challenge Iligan</p>
+                    <p class="cert-date">Issued Sep 13, 2026</p>
+                </div>
+            </div>
             <div class="cert-item">
                 <img src="myisap-cert.jpg" alt="MYISAP Certificate" class="cert-img">
                 <div class="cert-info">
@@ -378,15 +547,31 @@
             <div class="cert-item">
                 <img src="java-oop-cert.jpg" alt="Java OOP Certificate" class="cert-img">
                 <div class="cert-info">
-                    <h4>Java Object Oriented Programming</h4>
+                    <h4>CodeChum Java Object Oriented Programming</h4>
                     <p class="cert-issuer">Mindanao State University-Iligan Institute of Technology</p>
-                    <p class="cert-date">Issued Jan 2025 &middot; Expires May 2025</p>
+                    <p class="cert-date">Issued Jan 2025</p>
                 </div>
             </div>
         </div>
 
-        <h2>Honors & Awards</h2>
+        <h2>Honors &amp; Awards</h2>
         <div class="award-list">
+
+            <div class="award-item">
+                <div class="image-gallery">
+                    <img src="Hack4Gov5_Team_Champion.jpg" alt="Hack4Gov 5 Champion Team" class="award-img">
+                    <img src="Hack4Gov5_Certificate_Medal.jpg" alt="Hack4Gov 5 Certificate and Gold Medal" class="award-img">
+                    <img src="Hack4Gov5_Team_Discussion.jpg" alt="Team CYB3RUS Collaborating" class="award-img">
+                    <img src="Hack4Gov5_Solo_Action.jpg" alt="Competing at Hack4Gov 5" class="award-img">
+                </div>
+                <div class="award-info">
+                    <h4>Hack4Gov 5 Region X Champion (Team CYB3RUS)</h4>
+                    <p class="award-meta">Issued by Department of Information and Communications Technology Region X &middot; Sep 2026</p>
+                    <ul>
+                        <li>Won 1st Place Champion as a member of Team CYB3RUS at the Regional Hack4Gov 2026 Capture-The-Flag Competition held in Cagayan de Oro City.</li>
+                    </ul>
+                </div>
+            </div>
             
             <div class="award-item">
                 <div class="image-gallery">
@@ -394,10 +579,40 @@
                     <img src="Robothon_2026_Medal.jpg" alt="Robothon 2026 Champion Medal" class="award-img">
                 </div>
                 <div class="award-info">
-                    <h4>ICpEP.SE CpElympics Region X – Robothon / Pitching Champion</h4>
+                    <h4>ICpEP.SE CpElympics Region X &ndash; Robothon / Pitching Champion</h4>
                     <p class="award-meta">Issued by Institute of Computer Engineers of the Philippines Region X &middot; 2026</p>
                     <ul>
                         <li>Won Champion in the Robothon / Pitching category at the CpE Challenge Regional Student Edition alongside teammates Terence Jay Eborda and Jun Rill Relosa.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="award-item">
+                <div class="image-gallery">
+                    <img src="COESC_Awards_Certificates_Medal.jpg" alt="COE-SC Leadership Excellence and Beacon of Communication Awards" class="award-img">
+                    <img src="COESC_Multimedia_Committee.jpg" alt="COE-SC Multimedia Management Committee Roster" class="award-img">
+                    <img src="COESC_Palakasan_2026_Trophies.jpg" alt="Palakasan 2026 Overall Champion Trophies" class="award-img">
+                    <img src="COESC_Committee_Group.jpg" alt="COE-SC Multimedia Management Committee Team" class="award-img">
+                </div>
+                <div class="award-info">
+                    <h4>COE-SC Leadership Excellence and Beacon of Communication Awardee</h4>
+                    <p class="award-meta">Issued by College of Engineering - Student Council, MSU-IIT &middot; Jun 2026</p>
+                    <ul>
+                        <li>Honored at Gawad Parangal (A.Y. 2025&ndash;2026) with both the <strong>Leadership Excellence Award</strong> and the <strong>Beacon of Communication Award</strong> for distinguished servant leadership as Multimedia Management Committee Chairperson and outstanding contributions to college-wide multimedia communication and public relations.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="award-item">
+                <div class="image-gallery">
+                    <img src="Hack4Gov_Team_w_Coach_Haron.jpg" alt="Hack4Gov Team Photo" class="award-img">
+                    <img src="Hack4Gov_Certificate.jpg" alt="Hack4Gov Certificate" class="award-img">
+                </div>
+                <div class="award-info">
+                    <h4>7th Place &ndash; Hack4Gov 4 Region X Regionals</h4>
+                    <p class="award-meta">Issued by Department of Information and Communications Technology &middot; Nov 2025</p>
+                    <ul>
+                        <li>Placed 7th in the regional cybersecurity and e-governance Capture-The-Flag challenge.</li>
                     </ul>
                 </div>
             </div>
@@ -422,7 +637,7 @@
                     <img src="Robothon_Team.jpg" alt="Robothon Team Photo" class="award-img">
                 </div>
                 <div class="award-info">
-                    <h4>ICpEP.SE Robothon Regionals</h4>
+                    <h4>1st Runner Up &ndash; ICpEP.SE Robothon CpElympics Region X</h4>
                     <p class="award-meta">Issued by Institute of Computer Engineers of the Philippines Region X &middot; Mar 2025</p>
                     <ul>
                         <li>Placed as 1st Runner Up in a highly competitive regional robotics and engineering challenge.</li>
@@ -431,15 +646,11 @@
             </div>
 
             <div class="award-item">
-                <div class="image-gallery">
-                    <img src="Hack4Gov_Team_w_Coach_Haron.jpg" alt="Hack4Gov Team Photo" class="award-img">
-                    <img src="Hack4Gov_Certificate.jpg" alt="Hack4Gov Certificate" class="award-img">
-                </div>
                 <div class="award-info">
-                    <h4>Hack4Gov Region X Regionals</h4>
-                    <p class="award-meta">Issued by Department of Information and Communications Technology &middot; Nov 2005</p>
+                    <h4>1st Runner Up &ndash; Siyensikula</h4>
+                    <p class="award-meta">Science Communication &amp; Video Competition &middot; 2022</p>
                     <ul>
-                        <li>Competed in a regional challenge focused on cybersecurity and e-governance solutions.</li>
+                        <li>Awarded 1st Runner Up for creative science communication and multimedia production.</li>
                     </ul>
                 </div>
             </div>
